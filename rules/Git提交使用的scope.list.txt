@@ -1,0 +1,10 @@
+core
+shell
+UI
+DB
+context
+tools
+profile
+logging
+cfg
+CI
