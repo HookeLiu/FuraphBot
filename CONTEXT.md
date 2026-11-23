@@ -1,5 +1,9 @@
 # 开发上下文
 
+## 2026-11-24 ENV 分叉实验
+
+- [ENV 调研与本机实验](docs/design_notes/ENV时间线调研与本机实验.md)对照文件、目录与虚机运行态快照。Windows Git worktree 和 WSL2/ext4 OverlayFS 各 5 轮跑通文件分叉与回溯，后者用降权的精简 shell 运行固定任务。候选方向为静止文件检查点加按需执行视图；真实成员鉴权、跨重启恢复、共享发布及运行态分叉尚待验证。
+
 ## 2026-11-24 宏观架构阶段小结
 
 - [阶段小结](docs/design_notes/宏观架构阶段小结.md)记录 Shell 的 UsrProfile／CTX、Core 的 IOC／ENV／GOV、可选 Bridge 与可信 Plugin 控制器的设计方向，并保留五组待交叉分析的关系。项目处于热迭代阶段，接口与部署形态可修订。
