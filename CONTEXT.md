@@ -1,5 +1,11 @@
 # 开发上下文
 
+## 2026-11-24 宏观架构阶段小结
+
+- [阶段小结](docs/design_notes/宏观架构阶段小结.md)记录 Shell 的 UsrProfile／CTX、Core 的 IOC／ENV／GOV、可选 Bridge 与可信 Plugin 控制器的设计方向，并保留五组待交叉分析的关系。项目处于热迭代阶段，接口与部署形态可修订。
+- [CountBot 试验田复盘与地图](docs/design_notes/CountBot试验田架构演进.md)区分历史经验与 FuraphBot 的验收证据。11 月 23 日本机工作区的 54 项 Core 合成实验通过，覆盖局部宿主与内置组件。[三项设计议题](TODO.md)继续挂起，待材料积累后再集中讨论。
+- 本地复核材料保存在被 Git 忽略的 `_drafts/` 中，分别为 `2026-11-23-CountBot分支比较取证.md` 和 `2026-11-23-Shell编排与Core资源管理框架评审.md`。
+
 ## 当前事实
 
 - 项目处于初始化阶段，正在 "draft" 阶段，尚未实现完整的应用逻辑。
