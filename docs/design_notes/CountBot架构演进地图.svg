@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1456" height="1040" viewBox="0 0 1456 1040" role="img" aria-labelledby="title descr">
+<title id="title">CountBot 试验田的八条架构演进路线</title>
+<desc id="descr">按行从左到右阅读每项架构的初始目标、实际踩坑及可供 FuraphBot 独立检验的经验。详尽文字说明见配套文档。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1456" height="1040" fill="#f7f5ef" />
+<rect x="0" y="0" width="1456" height="13" fill="#194c45" />
+<text x="44" y="72" font-size="39" fill="#173c36" font-weight="700">CountBot 试验田的八条架构演进路线</text>
+<text x="44" y="113" font-size="20" fill="#485952" font-weight="400">每行沿时间向右读。左侧是当时的目标，中间是暴露问题的场景，右侧是后来形成、可供 FuraphBot 检验的做法。</text>
+<rect x="40" y="140" width="1376" height="55" fill="#244b43" rx="6"/>
+<text x="58" y="175" font-size="20" fill="#ffffff" font-weight="650">路线 / 时段</text>
+<text x="266" y="175" font-size="20" fill="#ffffff" font-weight="650">初始目标</text>
+<text x="616" y="175" font-size="20" fill="#ffffff" font-weight="650">试错中暴露的问题</text>
+<text x="1036" y="175" font-size="20" fill="#ffffff" font-weight="650">可继承的做法</text>
+<rect x="40" y="210" width="1376" height="85" fill="#fffefa" rx="5"/>
+<rect x="602" y="218" width="4" height="69" fill="#c78445" />
+<rect x="1020" y="218" width="4" height="69" fill="#418c7d" />
+<text x="58" y="246" font-size="22" fill="#213b35" font-weight="700">模型路由</text>
+<text x="59" y="273" font-size="17" fill="#5e6a62" font-weight="400">5 月 → 10 月</text>
+<text x="266" y="245" font-size="19" fill="#263b35" font-weight="620">按任务难度选择模型</text>
+<text x="266" y="273" font-size="17" fill="#58645c" font-weight="400">让多个 AgentLoop 复用路由器</text>
+<text x="617" y="245" font-size="18" fill="#533e28" font-weight="400">Web、定时、委派入口各自装配，</text>
+<text x="617" y="273" font-size="18" fill="#533e28" font-weight="400">检查的模型与实际派发目标会分离。</text>
+<text x="1036" y="245" font-size="19" fill="#165049" font-weight="650">为每次委派保留执行收据</text>
+<text x="1036" y="273" font-size="17" fill="#405f56" font-weight="400">分别记录请求、准入、派发与观察值。</text>
+<text x="565" y="259" font-size="23" fill="#77867a" font-weight="400">→</text>
+<text x="981" y="259" font-size="23" fill="#77867a" font-weight="400">→</text>
+<rect x="40" y="303" width="1376" height="85" fill="#efeee7" rx="5"/>
+<rect x="602" y="311" width="4" height="69" fill="#c78445" />
+<rect x="1020" y="311" width="4" height="69" fill="#418c7d" />
+<text x="58" y="339" font-size="22" fill="#213b35" font-weight="700">身份与会话</text>
+<text x="59" y="366" font-size="17" fill="#5e6a62" font-weight="400">6 月 → 11 月</text>
+<text x="266" y="338" font-size="19" fill="#263b35" font-weight="620">从渠道线索识别人</text>
+<text x="266" y="366" font-size="17" fill="#58645c" font-weight="400">复用工具与权限上下文</text>
+<text x="617" y="338" font-size="18" fill="#533e28" font-weight="400">并发请求覆盖投递目标；缺省身份</text>
+<text x="617" y="366" font-size="18" fill="#533e28" font-weight="400">及混用资源标识会改变执行范围。</text>
+<text x="1036" y="338" font-size="19" fill="#165049" font-weight="650">让权限跟随明确的调用者</text>
+<text x="1036" y="366" font-size="17" fill="#405f56" font-weight="400">隔离请求状态，在执行与交付时重查。</text>
+<text x="565" y="352" font-size="23" fill="#77867a" font-weight="400">→</text>
+<text x="981" y="352" font-size="23" fill="#77867a" font-weight="400">→</text>
+<rect x="40" y="396" width="1376" height="85" fill="#fffefa" rx="5"/>
+<rect x="602" y="404" width="4" height="69" fill="#c78445" />
+<rect x="1020" y="404" width="4" height="69" fill="#418c7d" />
+<text x="58" y="432" font-size="22" fill="#213b35" font-weight="700">知识与摘要</text>
+<text x="59" y="459" font-size="17" fill="#5e6a62" font-weight="400">5 月 → 11 月</text>
+<text x="266" y="431" font-size="19" fill="#263b35" font-weight="620">用向量记忆和摘要续接对话</text>
+<text x="266" y="459" font-size="17" fill="#58645c" font-weight="400">增加笔记、画像和检索入口</text>
+<text x="617" y="431" font-size="18" fill="#533e28" font-weight="400">重置后旧摘要可能回流；检索命中</text>
+<text x="617" y="459" font-size="18" fill="#533e28" font-weight="400">的材料，其来源权限也可能已变。</text>
+<text x="1036" y="431" font-size="19" fill="#165049" font-weight="650">让材料带着来源与修订流转</text>
+<text x="1036" y="459" font-size="17" fill="#405f56" font-weight="400">按当前权限回验，保留索引重建能力。</text>
+<text x="565" y="445" font-size="23" fill="#77867a" font-weight="400">→</text>
+<text x="981" y="445" font-size="23" fill="#77867a" font-weight="400">→</text>
+<rect x="40" y="489" width="1376" height="85" fill="#efeee7" rx="5"/>
+<rect x="602" y="497" width="4" height="69" fill="#c78445" />
+<rect x="1020" y="497" width="4" height="69" fill="#418c7d" />
+<text x="58" y="525" font-size="22" fill="#213b35" font-weight="700">长任务</text>
+<text x="59" y="552" font-size="17" fill="#5e6a62" font-weight="400">7 月 → 10 月</text>
+<text x="266" y="524" font-size="19" fill="#263b35" font-weight="620">支持离线工作和中途提问</text>
+<text x="266" y="552" font-size="17" fill="#58645c" font-weight="400">用租约跟踪进行中的任务</text>
+<text x="617" y="524" font-size="18" fill="#533e28" font-weight="400">租约会拦住人的答复；引导已接收，</text>
+<text x="617" y="552" font-size="18" fill="#533e28" font-weight="400">却可能送不到对应的那一代任务。</text>
+<text x="1036" y="524" font-size="19" fill="#165049" font-weight="650">将投递、执行与终态分别记账</text>
+<text x="1036" y="552" font-size="17" fill="#405f56" font-weight="400">重连先查状态，再决定是否补投。</text>
+<text x="565" y="538" font-size="23" fill="#77867a" font-weight="400">→</text>
+<text x="981" y="538" font-size="23" fill="#77867a" font-weight="400">→</text>
+<rect x="40" y="582" width="1376" height="85" fill="#fffefa" rx="5"/>
+<rect x="602" y="590" width="4" height="69" fill="#c78445" />
+<rect x="1020" y="590" width="4" height="69" fill="#418c7d" />
+<text x="58" y="618" font-size="22" fill="#213b35" font-weight="700">代理编排</text>
+<text x="59" y="645" font-size="17" fill="#5e6a62" font-weight="400">6 月 → 10 月</text>
+<text x="266" y="617" font-size="19" fill="#263b35" font-weight="620">提供团队工作流与子代理</text>
+<text x="266" y="645" font-size="17" fill="#58645c" font-weight="400">让任务进度实时显示</text>
+<text x="617" y="617" font-size="18" fill="#533e28" font-weight="400">事件丢失后卡片仍显示运行中；</text>
+<text x="617" y="645" font-size="18" fill="#533e28" font-weight="400">并行维护多套编排入口成本上升。</text>
+<text x="1036" y="617" font-size="19" fill="#165049" font-weight="650">私有线退役团队链，保留委派</text>
+<text x="1036" y="645" font-size="17" fill="#405f56" font-weight="400">界面按任务标识对账，Shell 负责改向。</text>
+<text x="565" y="631" font-size="23" fill="#77867a" font-weight="400">→</text>
+<text x="981" y="631" font-size="23" fill="#77867a" font-weight="400">→</text>
+<rect x="40" y="675" width="1376" height="85" fill="#efeee7" rx="5"/>
+<rect x="602" y="683" width="4" height="69" fill="#c78445" />
+<rect x="1020" y="683" width="4" height="69" fill="#418c7d" />
+<text x="58" y="711" font-size="22" fill="#213b35" font-weight="700">附件共享</text>
+<text x="59" y="738" font-size="17" fill="#5e6a62" font-weight="400">6 月 → 11 月</text>
+<text x="266" y="710" font-size="19" fill="#263b35" font-weight="620">缓存媒体，按内容复用字节</text>
+<text x="266" y="738" font-size="17" fill="#58645c" font-weight="400">降低重复上传与存储</text>
+<text x="617" y="710" font-size="18" fill="#533e28" font-weight="400">多个引用指向同一文件，就地改写</text>
+<text x="617" y="738" font-size="18" fill="#533e28" font-weight="400">会改变其他会话看到的内容。</text>
+<text x="1036" y="710" font-size="19" fill="#165049" font-weight="650">分开管理字节、引用和权限</text>
+<text x="1036" y="738" font-size="17" fill="#405f56" font-weight="400">共享字节保持不可变，按引用授权。</text>
+<text x="565" y="724" font-size="23" fill="#77867a" font-weight="400">→</text>
+<text x="981" y="724" font-size="23" fill="#77867a" font-weight="400">→</text>
+<rect x="40" y="768" width="1376" height="85" fill="#fffefa" rx="5"/>
+<rect x="602" y="776" width="4" height="69" fill="#c78445" />
+<rect x="1020" y="776" width="4" height="69" fill="#418c7d" />
+<text x="58" y="804" font-size="22" fill="#213b35" font-weight="700">运行成本</text>
+<text x="59" y="831" font-size="17" fill="#5e6a62" font-weight="400">5 月 → 11 月</text>
+<text x="266" y="803" font-size="19" fill="#263b35" font-weight="620">增加来源核验、索引与账本</text>
+<text x="266" y="831" font-size="17" fill="#58645c" font-weight="400">让每步操作可追溯</text>
+<text x="617" y="803" font-size="18" fill="#533e28" font-weight="400">全窗扫描延迟响应；索引写入争锁，</text>
+<text x="617" y="831" font-size="18" fill="#533e28" font-weight="400">留痕失败甚至会中止一轮对话。</text>
+<text x="1036" y="803" font-size="19" fill="#165049" font-weight="650">给保障组件也规定失败语义</text>
+<text x="1036" y="831" font-size="17" fill="#405f56" font-weight="400">缩短事务，让降级可见，保留执行事实。</text>
+<text x="565" y="817" font-size="23" fill="#77867a" font-weight="400">→</text>
+<text x="981" y="817" font-size="23" fill="#77867a" font-weight="400">→</text>
+<rect x="40" y="861" width="1376" height="85" fill="#efeee7" rx="5"/>
+<rect x="602" y="869" width="4" height="69" fill="#c78445" />
+<rect x="1020" y="869" width="4" height="69" fill="#418c7d" />
+<text x="58" y="897" font-size="22" fill="#213b35" font-weight="700">发布回滚</text>
+<text x="59" y="924" font-size="17" fill="#5e6a62" font-weight="400">10 月 → 11 月</text>
+<text x="266" y="896" font-size="19" fill="#263b35" font-weight="620">为发布留备份与回退入口</text>
+<text x="266" y="924" font-size="17" fill="#58645c" font-weight="400">希望版本可随时撤回</text>
+<text x="617" y="896" font-size="18" fill="#533e28" font-weight="400">代码能切回，旧版能否读取新版</text>
+<text x="617" y="924" font-size="18" fill="#533e28" font-weight="400">写入的材料，仍须单独验证。</text>
+<text x="1036" y="896" font-size="19" fill="#165049" font-weight="650">带着新写数据做版本往返</text>
+<text x="1036" y="924" font-size="17" fill="#405f56" font-weight="400">逐次回读修订与正文，按发行物留证。</text>
+<text x="565" y="910" font-size="23" fill="#77867a" font-weight="400">→</text>
+<text x="981" y="910" font-size="23" fill="#77867a" font-weight="400">→</text>
+<line x1="44" y1="967" x2="1412" y2="967" stroke="#a1aba1"/>
+<text x="45" y="998" font-size="17" fill="#506159" font-weight="400">2026 年 5—11 月 · 时段取自定制开发线代表提交；各路线并行演进。两端版本、上游替代路线与原始证据见配套研究。</text>
+</g>
+</svg>
