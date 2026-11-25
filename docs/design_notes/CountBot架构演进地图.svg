@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1456" height="1040" viewBox="0 0 1456 1040" role="img" aria-labelledby="title descr">
+<svg xmlns="http://www.w3.org/2000/svg" width="1456" height="1159" viewBox="0 0 1456 1159" role="img" aria-labelledby="title descr">
 <title id="title">CountBot 试验田的八条架构演进路线</title>
 <desc id="descr">按行从左到右阅读每项架构的初始目标、实际踩坑及可供 FuraphBot 独立检验的经验。详尽文字说明见配套文档。</desc>
 <g font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
-<rect x="0" y="0" width="1456" height="1040" fill="#f7f5ef" />
+<rect x="0" y="0" width="1456" height="1159" fill="#f7f5ef" />
 <rect x="0" y="0" width="1456" height="13" fill="#194c45" />
 <text x="44" y="72" font-size="39" fill="#173c36" font-weight="700">CountBot 试验田的八条架构演进路线</text>
 <text x="44" y="113" font-size="20" fill="#485952" font-weight="400">每行沿时间向右读。左侧是当时的目标，中间是暴露问题的场景，右侧是后来形成、可供 FuraphBot 检验的做法。</text>
@@ -117,5 +117,9 @@
 <text x="981" y="910" font-size="23" fill="#77867a" font-weight="400">→</text>
 <line x1="44" y1="967" x2="1412" y2="967" stroke="#a1aba1"/>
 <text x="45" y="998" font-size="17" fill="#506159" font-weight="400">2026 年 5—11 月 · 时段取自定制开发线代表提交；各路线并行演进。两端版本、上游替代路线与原始证据见配套研究。</text>
+<rect x="40" y="1020" width="1376" height="112" rx="6" fill="#e6eee9"/>
+<text x="58" y="1054" font-size="22" font-weight="700" fill="#173c36">收尾实证 · 11 月 25 日</text>
+<text x="58" y="1086" font-size="18" fill="#263b35">旧实例退出：以监听者、启动来源和打开的库识别运行版本 → 三库分别还原，逐引用校验附件 → 保留跨库与远端知识恢复缺口。</text>
+<text x="58" y="1114" font-size="18" fill="#263b35">隔离重写：固定主体与话题 → 模型调用前持久登记 → 重连查回终态；崩溃后保留未知，避免自动重复执行。</text>
 </g>
 </svg>
