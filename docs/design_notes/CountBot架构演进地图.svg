@@ -67,13 +67,13 @@
 <rect x="602" y="590" width="4" height="69" fill="#c78445" />
 <rect x="1020" y="590" width="4" height="69" fill="#418c7d" />
 <text x="58" y="618" font-size="22" fill="#213b35" font-weight="700">代理编排</text>
-<text x="59" y="645" font-size="17" fill="#5e6a62" font-weight="400">6 月 → 10 月</text>
+<text x="59" y="645" font-size="17" fill="#5e6a62" font-weight="400">6 月 → 11 月</text>
 <text x="266" y="617" font-size="19" fill="#263b35" font-weight="620">提供团队工作流与子代理</text>
 <text x="266" y="645" font-size="17" fill="#58645c" font-weight="400">让任务进度实时显示</text>
-<text x="617" y="617" font-size="18" fill="#533e28" font-weight="400">事件丢失后卡片仍显示运行中；</text>
-<text x="617" y="645" font-size="18" fill="#533e28" font-weight="400">并行维护多套编排入口成本上升。</text>
-<text x="1036" y="617" font-size="19" fill="#165049" font-weight="650">私有线退役团队链，保留委派</text>
-<text x="1036" y="645" font-size="17" fill="#405f56" font-weight="400">界面按任务标识对账，Shell 负责改向。</text>
+<text x="617" y="617" font-size="18" fill="#533e28" font-weight="400">旧任务在事件丢失后卡在运行中。</text>
+<text x="617" y="645" font-size="18" fill="#533e28" font-weight="400">父回合也可能在停止后收到完成回复。</text>
+<text x="1036" y="617" font-size="19" fill="#165049" font-weight="650">先提议再授权，子任务按原号取回</text>
+<text x="1036" y="645" font-size="17" fill="#405f56" font-weight="400">停止意图和回合结果分别留痕。</text>
 <text x="565" y="631" font-size="23" fill="#77867a" font-weight="400">→</text>
 <text x="981" y="631" font-size="23" fill="#77867a" font-weight="400">→</text>
 <rect x="40" y="675" width="1376" height="85" fill="#efeee7" rx="5"/>
